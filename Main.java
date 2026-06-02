@@ -15,6 +15,7 @@ public class Main {
             System.out.println("2. Print Queue");
             System.out.println("3. Remove Queue and Order");
             System.out.println("4. Order Report");
+            System.out.println("5. Cancel");
             System.out.println("0. Exit");
             System.out.print("Choose menu : ");
             choice = scanner.nextInt();
@@ -64,7 +65,13 @@ public class Main {
                 case 4:
                     orderHistory.printOrderReport();
                     break;
-
+                case 5:
+                    System.out.print("Enter Queue Number to Cancel: ");
+                    int cancelNum = scanner.nextInt();
+                    scanner.nextLine();
+                    queueList.cancelQueue(cancelNum);
+                    System.out.println("Cancel process completed - back to main menu.");
+                    break;
                 case 0:
                     System.out.println("Thank you for using Royal Delish System.");
                     break;

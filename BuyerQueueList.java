@@ -52,4 +52,47 @@ public class BuyerQueueList {
         size--;
         return servedBuyer;
     }
+    public boolean cancelQueue(int targetQueueNumber) {
+        if (isEmpty()) {
+            System.out.println("Queue is empty. No orders to cancel.");
+            return false;
+        }
+
+        Buyer current = head;
+        while (current != null) {
+            if (current.queueNumber == targetQueueNumber) {
+              
+                if (current == head) {
+                    head = head.next;
+                    if (head != null) {
+                        head.prev = null;
+                    } else {
+                        tail = null; 
+                    }
+                } 
+                
+                else if (current == tail) {
+                    tail = tail.prev;
+                    if (tail != null) {
+                        tail.next = null;
+                    } else {
+                        head = null;
+                    }
+                } 
+                else {
+                    current.prev.next = current.next;
+                    current.next.prev = current.prev;
+                }
+                
+                size--;
+                System.out.println("Success: Buyer with Queue Number " + targetQueueNumber + " has been cancelled and removed.");
+                return true;
+            }
+            current = current.next;
+        }
+
+        System.out.println("Error: Queue Number " + targetQueueNumber + " not found.");
+        return false;
+    }
+    
 }

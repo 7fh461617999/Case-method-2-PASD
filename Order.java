@@ -5,6 +5,7 @@ public class Order {
     
     Order next;
     Order prev;
+    
 
     public Order(int orderCode, String orderName, int price) {
         this.orderCode = orderCode;
